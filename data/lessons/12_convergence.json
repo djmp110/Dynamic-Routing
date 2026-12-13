@@ -1,0 +1,1 @@
+{"id":"12","title":"Routing Convergence","html":"<p>Convergence is when every router has consistent, up-to-date routing information after a change. Faster convergence = better protocol. OSPF and EIGRP converge faster than RIP.</p>","quiz":[{"q":"Convergence means:","options":["Routers disagree","All routers agree on routes","Links are up","Protocol disabled"],"answer":1}]}

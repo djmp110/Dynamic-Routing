@@ -1,0 +1,1 @@
+{"id":"05","title":"How Routers Discover Networks","html":"<p>Routers advertise connected networks to neighbors, who propagate them further.</p>","quiz":[{"q":"What do routers initially advertise?","options":["Default routes","Connected networks","Static routes","Nothing"],"answer":1}]}

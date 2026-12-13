@@ -1,0 +1,7 @@
+[
+  {"id":"c1","title":"Challenge 1 — RIP Triangle","objective":"Connect 3 routers and run RIP.","hint":"Use Load Example, then run RIP.","feedback":"RIP should install routes with hop metric 1 or 2."},
+  {"id":"c2","title":"Challenge 2 — OSPF Diamond","objective":"Build 4 routers and run OSPF.","hint":"Ensure all links are up before running.","feedback":"OSPF picks the lowest-cost path via Dijkstra."},
+  {"id":"c3","title":"Challenge 3 — Redundant Paths","objective":"Add a second path and observe route choice.","hint":"Lower link cost wins.","feedback":"OSPF/EIGRP prefer the cheaper path."},
+  {"id":"c4","title":"Challenge 4 — Link Failure","objective":"Disconnect a link and verify convergence.","hint":"Take a link down via the failure API, then re-run the protocol.","feedback":"Routes converge to a new path."},
+  {"id":"c5","title":"Challenge 5 — RIP vs OSPF","objective":"Run both protocols and compare metric columns.","hint":"Compare hop count vs cost in Routing Tables.","feedback":"RIP counts hops; OSPF sums costs."}
+]

@@ -1,0 +1,1 @@
+{"id":"01","title":"What is a Router?","html":"<p>A router connects networks and forwards packets between them using a routing table.</p>","quiz":[{"q":"A router primarily works at which OSI layer?","options":["Layer 1","Layer 2","Layer 3","Layer 7"],"answer":2}]}

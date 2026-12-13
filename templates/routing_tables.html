@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block header %}Routing Tables{% endblock %}
+{% block content %}
+<div class="flex gap-2 mb-3 flex-wrap" id="routerTabs"></div>
+<div class="card overflow-auto">
+  <table class="w-full text-sm mono">
+    <thead class="text-xs uppercase text-slate-400">
+      <tr><th class="text-left p-2">Code</th><th class="text-left">Destination</th>
+          <th class="text-left">Mask</th><th class="text-left">Next Hop</th>
+          <th class="text-left">Interface</th><th class="text-left">Metric</th>
+          <th class="text-left">Protocol</th><th class="text-left">Status</th></tr>
+    </thead>
+    <tbody id="tableBody"></tbody>
+  </table>
+</div>
+<script src="{{ url_for('static', filename='js/tables.js') }}"></script>
+{% endblock %}

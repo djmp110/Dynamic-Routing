@@ -1,0 +1,4 @@
+{"id":"07",
+"title":"Routing Metrics",
+"html":"<p>A metric is the cost of a path. RIP = hop count. OSPF = cumulative link cost. EIGRP = composite of bandwidth and delay.</p>",
+"quiz":[{"q":"RIP's metric is:","options":["Bandwidth","Delay","Hop count","Cost"],"answer":2}]}

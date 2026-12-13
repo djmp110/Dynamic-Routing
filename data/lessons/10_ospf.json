@@ -1,0 +1,1 @@
+{"id":"10","title":"OSPF — Open Shortest Path First","html":"<p>OSPF builds a Link-State Database via LSAs, then runs <b>Dijkstra</b> to find the shortest path. Uses cost = 10⁸ / bandwidth. Area 0 is the backbone.</p>","quiz":[{"q":"OSPF uses which algorithm?","options":["Bellman-Ford","Dijkstra","DUAL","Floyd-Warshall"],"answer":1}]}

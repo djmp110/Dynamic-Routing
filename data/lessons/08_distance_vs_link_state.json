@@ -1,0 +1,4 @@
+{"id":"08","title":"Distance-Vector vs Link-State",
+
+"html":"<p><b>Distance-vector</b> (RIP, EIGRP) routers only know what neighbors tell them. <b>Link-state</b> (OSPF) routers build a full map (LSDB) and run SPF.</p>",
+"quiz":[{"q":"OSPF is:","options":["Distance-vector","Link-state","Hybrid","Static"],"answer":1}]}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block header %}Dashboard{% endblock %}
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+  {% set cards = [
+    ('Routers','routerCount','fa-server','blue'),
+    ('Networks','networkCount','fa-network-wired','indigo'),
+    ('Active Protocol','activeProtocol','fa-bolt','emerald'),
+    ('Learned Routes','routeCount','fa-route','amber'),
+  ] %}
+  {% for label, id, icon, color in cards %}
+  <div class="card">
+    <div class="flex items-center justify-between">
+      <div>
+        <div class="card-title">{{ label }}</div>
+        <div id="{{ id }}" class="text-3xl font-bold mt-1 mono">—</div>
+      </div>
+      <i class="fa-solid {{ icon }} text-3xl text-{{ color }}-400 opacity-60"></i>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+  <div class="card lg:col-span-2">
+    <div class="flex justify-between mb-3">
+      <h2 class="font-semibold">Network Overview</h2>
+      <a href="/topology" class="btn btn-primary text-xs">Open Builder</a>
+    </div>
+    <div id="miniTopology" style="height:320px"></div>
+  </div>
+  <div class="card">
+    <h2 class="font-semibold mb-3">Recent Activity</h2>
+    <ul id="activityList" class="text-sm space-y-2 text-slate-400">
+      <li>No activity yet — run a protocol on the Topology page.</li>
+    </ul>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

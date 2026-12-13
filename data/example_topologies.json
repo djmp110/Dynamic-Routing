@@ -1,0 +1,21 @@
+{
+  "triangle_ospf": {
+    "name": "3-Router Triangle (OSPF)",
+    "routers": [
+      {"id":"R1","hostname":"R1","interfaces":[
+        {"name":"G0/0","ip":"10.0.12.1","mask":"255.255.255.0","cost":10},
+        {"name":"G0/1","ip":"10.0.13.1","mask":"255.255.255.0","cost":10}]},
+      {"id":"R2","hostname":"R2","interfaces":[
+        {"name":"G0/0","ip":"10.0.12.2","mask":"255.255.255.0","cost":10},
+        {"name":"G0/1","ip":"10.0.23.2","mask":"255.255.255.0","cost":10}]},
+      {"id":"R3","hostname":"R3","interfaces":[
+        {"name":"G0/0","ip":"10.0.13.3","mask":"255.255.255.0","cost":10},
+        {"name":"G0/1","ip":"10.0.23.3","mask":"255.255.255.0","cost":10}]}
+    ],
+    "links": [
+      {"id":"L12","a":"R1","b":"R2","a_iface":"G0/0","b_iface":"G0/0"},
+      {"id":"L23","a":"R2","b":"R3","a_iface":"G0/1","b_iface":"G0/1"},
+      {"id":"L13","a":"R1","b":"R3","a_iface":"G0/1","b_iface":"G0/0"}
+    ]
+  }
+}

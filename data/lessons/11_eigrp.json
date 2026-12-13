@@ -1,0 +1,1 @@
+{"id":"11","title":"EIGRP — Enhanced IGRP","html":"<p>EIGRP uses the <b>DUAL</b> algorithm. It keeps a <b>successor</b> (best route) and <b>feasible successors</b> (backup routes meeting the feasibility condition) for instant failover.</p>","quiz":[{"q":"EIGRP keeps which backup route?","options":["Passive route","Feasible successor","Poisoned route","Hold-down"],"answer":1}]}

@@ -1,0 +1,1 @@
+{"id":"04","title":"Static vs Dynamic Routing","html":"<p>Static routes are manual and fixed. Dynamic routes adapt automatically.</p>","quiz":[{"q":"Which adapts to link failure?","options":["Static","Dynamic","Both","Neither"],"answer":1}]}

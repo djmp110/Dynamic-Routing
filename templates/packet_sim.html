@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block header %}Packet Simulation{% endblock %}
+{% block content %}
+<div class="card mb-3 flex flex-wrap gap-3 items-end">
+  <div><label class="card-title block">Source IP</label>
+    <input id="srcIp" class="mono bg-slate-900 p-2 rounded w-48"
+           placeholder="10.0.1.10"/></div>
+  <div><label class="card-title block">Destination IP</label>
+    <input id="dstIp" class="mono bg-slate-900 p-2 rounded w-48"
+           placeholder="10.0.3.10"/></div>
+  <button class="btn btn-primary" onclick="sendPkt()">Send Packet</button>
+</div>
+<div id="cyPacket" class="card" style="height:420px"></div>
+<div id="hopLog" class="card mt-3 mono text-xs"></div>
+<script src="{{ url_for('static', filename='js/packet.js') }}"></script>
+{% endblock %}

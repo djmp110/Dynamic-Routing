@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block header %}Routing Protocols{% endblock %}
+{% block content %}
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+  {% for p, desc in [("rip","Distance-vector · hop count ≤ 15"),
+                    ("ospf","Link-state · Dijkstra SPF"),
+                    ("eigrp","Hybrid · DUAL composite metric")] %}
+  <div class="card">
+    <h3 class="font-bold uppercase">{{ p }}</h3>
+    <p class="text-xs text-slate-400 mt-1">{{ desc }}</p>
+    <button class="btn btn-primary mt-3 w-full" onclick="runProto('{{ p }}')">
+      Run {{ p.upper() }}</button>
+  </div>
+  {% endfor %}
+</div>
+<div class="card">
+  <h3 class="font-semibold mb-2">Result</h3>
+  <pre id="result" class="mono text-xs text-slate-400 overflow-auto max-h-96"></pre>
+</div>
+<script>
+async function runProto(p) {
+  const tid = localStorage.getItem("currentTopology");
+  if (!tid) return alert("Open the Topology Builder first.");
+  try {
+    const r = await API.post(`/api/protocol/${tid}/run`, { protocol: p });
+    document.getElementById("result").textContent =
+      JSON.stringify(r.routes, null, 2);
+  } catch (e) { alert(e.message); }
+}
+</script>
+{% endblock %}

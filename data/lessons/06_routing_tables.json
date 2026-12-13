@@ -1,0 +1,5 @@
+{"id":"06",
+"title":"How Routing Tables Work",
+"html":"<p>A routing table entry has: destination network, mask, next-hop, outgoing interface, metric, and the protocol that installed it. When a packet arrives, the router picks the <b>longest-prefix match</b>.</p>","quiz":[{"q":"Longest-prefix match means…","options":["Shortest mask wins","Most specific route wins",
+"Lowest metric wins","Newest route wins"],
+"answer":1}]}

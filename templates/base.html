@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Dynamic Routing Lab{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.30.0/cytoscape.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+</head>
+<body class="bg-slate-900 text-slate-200 font-sans dark">
+<div class="flex h-screen overflow-hidden">
+
+  <!-- Sidebar -->
+  <aside id="sidebar" class="w-64 bg-slate-800 border-r border-slate-700 flex flex-col transition-all duration-300">
+    <div class="p-4 border-b border-slate-700 flex items-center gap-3">
+      <i class="fa-solid fa-diagram-project text-blue-400 text-xl"></i>
+      <span class="font-bold text-lg sidebar-label">RoutingLab</span>
+    </div>
+    <nav class="flex-1 p-2 space-y-1 text-sm">
+      {% set nav = [
+        ('dashboard','/','fa-gauge','Dashboard'),
+        ('topology','/topology','fa-sitemap','Network Topology'),
+        ('routers','/routers','fa-server','Router Configuration'),
+        ('protocols','/protocols','fa-network-wired','Routing Protocols'),
+        ('tables','/tables','fa-table','Routing Tables'),
+        ('packet','/packet','fa-paper-plane','Packet Simulation'),
+        ('learning','/learning','fa-graduation-cap','Learning Center'),
+        ('challenges','/challenges','fa-trophy','Challenges & Quizzes'),
+        ('history','/history','fa-clock-rotate-left','Simulation History'),
+        ('settings','/settings','fa-gear','Settings'),
+      ] %}
+      {% for key, href, icon, label in nav %}
+      <a href="{{ href }}"
+         class="flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-slate-700 transition
+                {% if page == key %}bg-blue-600/20 text-blue-400 border-l-2 border-blue-400{% endif %}">
+        <i class="fa-solid {{ icon }} w-4"></i><span class="sidebar-label">{{ label }}</span>
+      </a>
+      {% endfor %}
+    </nav>
+    <button onclick="toggleTheme()" class="m-3 p-2 rounded bg-slate-700 hover:bg-slate-600 text-sm">
+      <i class="fa-solid fa-moon"></i> Toggle theme
+    </button>
+  </aside>
+
+  <!-- Main -->
+  <div class="flex-1 flex flex-col overflow-hidden">
+    <header class="h-14 bg-slate-800 border-b border-slate-700 flex items-center px-6 justify-between">
+      <h1 class="font-semibold text-lg">{% block header %}Dashboard{% endblock %}</h1>
+      <div class="flex items-center gap-3 text-sm">
+        <span id="netStatus" class="px-2 py-1 rounded bg-emerald-600/20 text-emerald-400">
+          <i class="fa-solid fa-circle text-xs"></i> Ready
+        </span>
+        <span class="text-slate-400">v1.0</span>
+      </div>
+    </header>
+    <main class="flex-1 overflow-auto p-6">{% block content %}{% endblock %}</main>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/api.js') }}"></script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

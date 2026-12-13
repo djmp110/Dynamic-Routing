@@ -1,0 +1,1 @@
+{"id":"09","title":"RIP — Routing Information Protocol","html":"<p>RIP uses hop count (max 15, 16 = unreachable). Updates every 30s. Uses <b>split horizon</b> and <b>route poisoning</b> to prevent loops.</p>","quiz":[{"q":"RIP's max hop count is:","options":["10","15","16","255"],"answer":1}]}

@@ -1,0 +1,1 @@
+{"id":"03","title":"What is Dynamic Routing?","html":"<p>Dynamic routing automatically learns and updates routes using protocols like RIP, OSPF, and EIGRP.</p>","quiz":[{"q":"Which is a dynamic routing protocol?","options":["Static","OSPF","Direct","Default"],"answer":1}]}

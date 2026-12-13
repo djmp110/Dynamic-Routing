@@ -1,0 +1,9 @@
+{# settings.html #}
+{% extends "base.html" %}{% block header %}Settings{% endblock %}
+{% block content %}
+<div class="card">
+  <button class="btn btn-ghost" onclick="toggleTheme()">Toggle Theme</button>
+  <button class="btn btn-danger mt-3" onclick="localStorage.clear();location.reload()">
+    Reset session</button>
+</div>
+{% endblock %}
